@@ -223,7 +223,7 @@ class _PreviewCard extends StatelessWidget {
 
   Future<void> _openLink(BuildContext context) async {
     final t = TextEditingController(); // not disposed on purpose: the dialog is still animating out
-    var quality = 'best';
+    var quality = '720p';
     final server = await ServerConfig.load();
     if (!context.mounted) return;
     final res = await showDialog<({String link, String quality})>(
@@ -248,7 +248,7 @@ class _PreviewCard extends StatelessWidget {
                   isExpanded: true,
                   value: quality,
                   decoration: const InputDecoration(labelText: 'Server download quality'),
-                  items: [for (final q in const ['best', '360p', '480p', '720p', '1080p']) DropdownMenuItem(value: q, child: Text(q))],
+                  items: [for (final q in const ['720p', '1080p', '480p', '360p', 'best']) DropdownMenuItem(value: q, child: Text(q))],
                   onChanged: (q) => setS(() => quality = q ?? quality),
                 ),
                 const SizedBox(height: 8),
