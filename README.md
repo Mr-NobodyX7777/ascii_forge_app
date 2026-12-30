@@ -1,6 +1,6 @@
 # ASCII Forge (Flutter)
 
-[![Flutter CI](https://github.com/Mr-NobodyX7777/ascii_forge_app/actions/workflows/flutter.yml/badge.svg)](https://github.com/YOUR-USERNAME/YOUR-REPO/actions/workflows/flutter.yml)
+[![Flutter CI](https://github.com/Mr-NobodyX7777/ascii_forge_app/actions/workflows/flutter.yml/badge.svg)](https://github.com/Mr-NobodyX7777/ascii_forge_app/actions/workflows/flutter.yml)
 
 Turn images, GIFs and videos into ASCII art, **offline, on your phone**. The rendering engine is written in Dart, so nothing is uploaded anywhere.
 
