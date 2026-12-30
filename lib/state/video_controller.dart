@@ -76,7 +76,7 @@ class VideoController extends ChangeNotifier {
   }
 
   /// Downloads a video from a direct link (.mp4, .webm ...) and opens it.
-  Future<void> openLink(String link, {String quality = 'best'}) async {
+  Future<void> openLink(String link, {String quality = '720p'}) async {
     running = true;
     _cancel = false;
     error = null;
