@@ -99,25 +99,47 @@ String _clean(String t) {
   return out;
 }
 
+/// Qualities to try, in order, when the first one fails (a site often blocks one stream but not another).
+List<String> _qualityChain(String q) {
+  const ladder = ['1080p', '720p', '480p', '360p'];
+  final chain = <String>[q];
+  if (q == 'best') {
+    chain.addAll(['720p', '480p', '360p']);
+  } else {
+    final i = ladder.indexOf(q);
+    chain.addAll(i < 0 ? ['720p', '480p', '360p'] : ladder.sublist(i + 1));
+    chain.add('best');
+  }
+  return chain;
+}
+
+bool _worthRetrying(FormatException e) {
+  final m = e.message.toLowerCase();
+  return m.contains('403') ||
+      m.contains('forbidden') ||
+      m.contains('format is not available') ||
+      m.contains('unable to download');
+}
+
 Future<({PickedPath file, Directory dir})> fetchViaServer(
   ServerConfig cfg,
   String input, {
-  String quality = 'best',
+  String quality = '720p',
   required void Function(String stage, double? fraction) onStage,
   required bool Function() isCancelled,
 }) async {
-  try {
-    return await _fetchViaServerOnce(cfg, input,
-        quality: quality, onStage: onStage, isCancelled: isCancelled);
-  } on FormatException catch (e) {
-    // Some sites (Instagram, ...) have no stream matching an exact height: ask for the best one instead.
-    if (quality != 'best' && e.message.toLowerCase().contains('format is not available')) {
-      onStage('That quality is not available, retrying with the best one...', null);
-      return await _fetchViaServerOnce(cfg, input,
-          quality: 'best', onStage: onStage, isCancelled: isCancelled);
+  final chain = _qualityChain(quality);
+  FormatException? last;
+  for (var i = 0; i < chain.length; i++) {
+    if (i > 0) onStage('That did not work, retrying at ${chain[i]}...', null);
+    try {
+      return await _fetchViaServerOnce(cfg, input, quality: chain[i], onStage: onStage, isCancelled: isCancelled);
+    } on FormatException catch (e) {
+      last = e;
+      if (isCancelled() || !_worthRetrying(e)) rethrow;
     }
-    rethrow;
   }
+  throw last ?? const FormatException('The server could not download that link.');
 }
 
 Future<({PickedPath file, Directory dir})> _fetchViaServerOnce(
