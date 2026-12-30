@@ -1,6 +1,6 @@
 # ASCII Forge (Flutter)
 
-[![Flutter CI](https://github.com/YOUR-USERNAME/YOUR-REPO/actions/workflows/flutter.yml/badge.svg)](https://github.com/YOUR-USERNAME/YOUR-REPO/actions/workflows/flutter.yml)
+[![Flutter CI](https://github.com/Mr-NobodyX7777/ascii_forge_app/actions/workflows/flutter.yml/badge.svg)](https://github.com/YOUR-USERNAME/YOUR-REPO/actions/workflows/flutter.yml)
 
 Turn images, GIFs and videos into ASCII art, **offline, on your phone**. The rendering engine is written in Dart, so nothing is uploaded anywhere.
 
@@ -8,7 +8,7 @@ This repository contains the app's source code only (`lib/`, `assets/`, `test/`,
 
 ## Download
 
-Don't want to set up Flutter? Install the ready-made Android app from the **[Releases](https://github.com/YOUR-USERNAME/YOUR-REPO/releases)** page: download `app-arm64-v8a-release.apk` (for almost all modern phones), open it and allow "install from unknown sources" when Android asks. Play Protect may warn that the app is unrecognised, because it is not from the Play Store.
+Don't want to set up Flutter? Install the ready-made Android app from the **[Releases](https://github.com/Mr-NobodyX7777/ascii_forge_app/releases)** page: download `app-arm64-v8a-release.apk` (for almost all modern phones), open it and allow "install from unknown sources" when Android asks. Play Protect may warn that the app is unrecognised, because it is not from the Play Store.
 
 ## Features
 
